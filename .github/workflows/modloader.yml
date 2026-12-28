@@ -11,6 +11,7 @@ jobs:
           MK=$(find . -path '*/jni/Android.mk' | head -n 1)
           test -n "$MK" || { echo "Source tidak ditemukan"; exit 1; }
           cd "$(dirname "$(dirname "$MK")")"
+          sed -i 's/if (g_LogBuffer.size() >= 65536) FlushLogLocked();/FlushLogLocked();/' jni/main.cpp
           "$ANDROID_NDK_LATEST_HOME/ndk-build" -B
           mkdir -p "$GITHUB_WORKSPACE/hasil"
           cp -r libs/. "$GITHUB_WORKSPACE/hasil/"

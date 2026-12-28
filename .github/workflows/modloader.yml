@@ -7,8 +7,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Build
         run: |
-          ls -la
-          for z in *.zip; do unzip -oq "$z" -d src; done
+          7z x -y -osrc ModLoader.7z
           MK=$(find . -path '*/jni/Android.mk' | head -n 1)
           test -n "$MK" || { echo "Source tidak ditemukan"; exit 1; }
           cd "$(dirname "$(dirname "$MK")")"
